@@ -330,7 +330,7 @@ function atualizar(){
 const PESO_UN=0.110, PAC={sul:{base:22,perKg:4.2,label:'Sul (perto de Curitiba)'},sudeste_co:{base:28,perKg:5.5,label:'Sudeste / Centro-Oeste'},norte_nordeste:{base:38,perKg:7.5,label:'Norte / Nordeste'}};
 function regiao(d){const f=d.charAt(0);if('89'.includes(f))return 'sul';if('01237'.includes(f))return 'sudeste_co';if('456'.includes(f))return 'norte_nordeste';return null}
 function frete(cep,un){const d=cep.replace(/\D/g,'');if(d.length!==8)return{erro:'Digite os 8 números do CEP.'};const r=regiao(d);if(!r)return{erro:'Não foi possível identificar a região deste CEP.'};if(un<=0)return{erro:'Adicione itens ao pedido antes de calcular o frete.'};
-  const a=Math.max(1,Math.ceil(un/9))*3+1, cub=31*31*a/6000, p=Math.max(un*PESO_UN,cub);return{erro:null,label:PAC[r].label,valor:PAC[r].base+PAC[r].perKg*p}}
+  const a=Math.max(1,Math.ceil(un/9))*3+1, cub=31*31*a/6000, p=Math.max(un*PESO_UN,cub);return{erro:null,label:PAC[r].label,valor:(PAC[r].base+PAC[r].perKg*p)*1.5}}
 // ---------- revisão ----------
 function revisar(){
   const {ls,fora}=linhasPedido(), tot=ls.reduce((a,x)=>a+x.sub,0), lu=ls.reduce((a,x)=>a+x.lu,0), al=[];
